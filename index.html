@@ -50,8 +50,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 .section.state-enter-from-bottom{transform:translateY(100%) scale(.96);opacity:0}
 .section.state-enter-from-top{transform:translateY(-100%) scale(.96);opacity:0}
 .section.state-active{transform:translateY(0) scale(1);opacity:1;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .5s cubic-bezier(.16,1,.3,1)}
-.section.state-exit-to-top{transform:translateY(-6%) scale(.94);opacity:0;transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .6s ease}
-.section.state-exit-to-bottom{transform:translateY(6%) scale(.94);opacity:0;transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .6s ease}
+.section.state-exit-to-top{transform:translateY(-6%) scale(.94);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .5s ease}
+.section.state-exit-to-bottom{transform:translateY(6%) scale(.94);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .5s ease}
 
 .orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;animation:floatOrb 14s ease-in-out infinite}
 .o1{width:420px;height:420px;background:rgba(200,240,160,.04);top:-80px;left:-80px}
@@ -312,7 +312,7 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
   <div class="loader-sub">Graduating Information Technology Student</div>
 </div>
 
-<nav>
+<nav aria-label="Portfolio navigation">
   <a href="#" class="nav-logo">BongalosJeru.dev</a>
   <ul class="nav-links">
     <li><a href="#" data-sec="0">Home</a></li>
@@ -525,11 +525,11 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
 </div>
 
 <!-- LIGHTBOX -->
-<div id="lightbox">
+<div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" inert>
   <div id="lb-backdrop"></div>
   <div id="lb-box">
     <div id="lb-img-wrap">
-      <img id="lb-img" src="" alt="">
+      <img id="lb-img" alt="">
       <button id="lb-close" aria-label="Close">&#x2715;</button>
       <button class="lb-nav" id="lb-prev" aria-label="Previous">&#8249;</button>
       <button class="lb-nav" id="lb-next" aria-label="Next">&#8250;</button>
@@ -543,7 +543,7 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
 </div>
 
 <!-- MAP VIEWER for NovaBuild -->
-<div id="mapviewer">
+<div id="mapviewer" role="dialog" aria-modal="true" aria-labelledby="mv-title" inert>
   <div id="mv-header">
     <div id="mv-title">NovaBuild Enterprise Network — Topology</div>
     <div id="mv-controls">
@@ -802,6 +802,36 @@ const lbDots = document.getElementById('lb-dots');
 const lbPrev = document.getElementById('lb-prev');
 const lbNext = document.getElementById('lb-next');
 let lbImages=[], lbIdx=0, lbProjTitle='';
+let overlayReturnFocus=null;
+function openOverlay(overlay,closeId){
+  overlayReturnFocus=document.activeElement;
+  overlay.inert=false;
+  overlay.classList.add('open');
+  document.querySelector('nav').inert=true;
+  document.getElementById('sections').inert=true;
+  document.getElementById('scroll-ind').inert=true;
+  document.getElementById(closeId).focus({preventScroll:true});
+}
+function closeOverlay(overlay){
+  if(!overlay.classList.contains('open'))return;
+  overlay.classList.remove('open');
+  overlay.inert=true;
+  document.querySelector('nav').inert=false;
+  document.getElementById('sections').inert=false;
+  document.getElementById('scroll-ind').inert=false;
+  if(overlayReturnFocus instanceof HTMLElement)overlayReturnFocus.focus({preventScroll:true});
+  overlayReturnFocus=null;
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;
+  const overlay=document.querySelector('#lightbox.open,#mapviewer.open');
+  if(!overlay)return;
+  const controls=[...overlay.querySelectorAll('button:not(.hidden):not([disabled])')];
+  if(!controls.length)return;
+  const first=controls[0],last=controls[controls.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+});
 
 function trackPortfolioEvent(path, title) {
   if (window.goatcounter && typeof window.goatcounter.count === 'function') {
@@ -814,10 +844,10 @@ function lbOpen(images, idx, title) {
   if (project) trackPortfolioEvent('screenshots-' + project.id, project.title + ' screenshots');
   lbImages = images; lbIdx = idx; lbProjTitle = title;
   lbRender();
-  lb.classList.add('open');
+  openOverlay(lb,'lb-close');
 }
 function lbClose() {
-  lb.classList.remove('open');
+  closeOverlay(lb);
 }
 function lbRender() {
   lbImg.src = 'screenshots/' + lbImages[lbIdx];
@@ -857,7 +887,7 @@ let mvOffX=0, mvOffY=0, mvDragging=false, mvDragX=0, mvDragY=0;
 
 function mvOpen(src) {
   trackPortfolioEvent('screenshots-novabuild', 'NovaBuild topology preview');
-  mv.classList.add('open');
+  openOverlay(mv,'mv-close');
   if(!mvImg || mvImg._src !== src) {
     mvImg = new Image();
     mvImg._src = src;
@@ -877,7 +907,7 @@ function mvOpen(src) {
     mvFit(); mvDraw();
   }
 }
-function mvClose() { mv.classList.remove('open'); }
+function mvClose() { closeOverlay(mv); }
 function mvFit() {
   if(!mvImg || !mvImg.naturalWidth) return;
   const w=mvWrap.clientWidth, h=mvWrap.clientHeight;
@@ -1154,10 +1184,14 @@ cursorMedia.addEventListener('change',hideCursor);
 
 /* ── SECTIONS ── */
 const secs=['s-hero','s-about','s-skills','s-projects','s-certs','s-contact'];
-let current=0,animating=false;
+let current=0,animating=false,pendingSection=null;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+secs.forEach((id,i)=>{document.getElementById(id).inert=i!==0;});
 
-function showSection(idx){
-  if(animating||idx===current||idx<0||idx>=secs.length)return;
+function showSection(idx,queue=false){
+  if(idx<0||idx>=secs.length)return;
+  if(animating){if(queue)pendingSection=idx;return;}
+  if(idx===current)return;
   animating=true;
   const fromEl=document.getElementById(secs[current]);
   const toEl=document.getElementById(secs[idx]);
@@ -1166,21 +1200,25 @@ function showSection(idx){
   fromEl.classList.add(goDown?'state-exit-to-top':'state-exit-to-bottom');
   toEl.classList.remove('state-active','state-exit-to-top','state-exit-to-bottom');
   toEl.classList.add(goDown?'state-enter-from-bottom':'state-enter-from-top');
+  fromEl.inert=true;
+  toEl.inert=false;
   toEl.classList.add('active');
   // Only request project thumbnails once the visitor opens Projects.
   if(idx===3) document.querySelectorAll('#proj-grid .carousel-track > img:first-child').forEach(img=>loadPreview(img));
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     toEl.classList.remove('state-enter-from-bottom','state-enter-from-top');
     toEl.classList.add('state-active');
+    triggerSectionAnimations(idx);
   }));
   setTimeout(()=>{
     fromEl.classList.remove('state-exit-to-top','state-exit-to-bottom','active');
     current=idx;animating=false;
     trackPortfolioEvent('section-' + secs[idx].replace('s-', ''), 'Portfolio section: ' + secs[idx].replace('s-', ''));
     updateIndicators();
-    triggerSectionAnimations(idx);
     document.getElementById('prog').style.width=Math.round((idx/(secs.length-1))*100)+'%';
-  },550);
+    const next=pendingSection;pendingSection=null;
+    if(next!==null&&next!==current)showSection(next,true);
+  },reduceMotion.matches?50:550);
 }
 
 const triggered=new Set();
@@ -1188,6 +1226,10 @@ function triggerSectionAnimations(idx){
   if(triggered.has(idx))return;
   triggered.add(idx);
   const id=secs[idx];
+  if(reduceMotion.matches){
+    document.querySelectorAll('#'+id+' .sec-eye,#'+id+' .sec-h,#'+id+' .aline,#'+id+' .acard,#'+id+' .sk,#'+id+' .pc,#'+id+' .citem,#'+id+' .cmore,#'+id+' .contact-title,#'+id+' .contact-sub,#'+id+' .contact-links').forEach(el=>el.classList.add('in'));
+    return;
+  }
   if(id==='s-about'){
     setTimeout(()=>document.querySelectorAll('#s-about .sec-eye,#s-about .sec-h').forEach(el=>el.classList.add('in')),100);
     setTimeout(()=>document.querySelectorAll('#s-about .aline').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),i*60)),300);
@@ -1253,43 +1295,47 @@ window.addEventListener('wheel',e=>{
   else if(e.deltaY<-30&&current>0)showSection(current-1);
 },{passive:true});
 
-// allow trackpad/native horizontal scroll inside the rail without affecting section nav
-document.querySelector('.proj-scroll')?.addEventListener('wheel', e=>{
-}, {passive:true});
-
-let touchY=0;
-window.addEventListener('touchstart',e=>touchY=e.touches[0].clientY,{passive:true});
+let touchY=0,touchX=0,touchAtTop=false,touchAtBottom=false;
+window.addEventListener('touchstart',e=>{
+  touchY=e.touches[0].clientY;touchX=e.touches[0].clientX;
+  const panel=document.getElementById(secs[current]);
+  touchAtTop=panel.scrollTop<=2;
+  touchAtBottom=panel.scrollTop+panel.clientHeight>=panel.scrollHeight-2;
+},{passive:true});
 window.addEventListener('touchend',e=>{
-  if(lb.classList.contains('open') || mv.classList.contains('open')) return;
-  const panel = document.getElementById(secs[current]);
-  if(panel.scrollHeight > panel.clientHeight + 2 || e.target.closest('.proj-scroll')) return;
+  if(lb.classList.contains('open') || mv.classList.contains('open') || e.target.closest('.proj-scroll')) return;
   const diff=touchY-e.changedTouches[0].clientY;
-  if(Math.abs(diff)<50)return;
-  if(diff>0&&current<secs.length-1)showSection(current+1);
-  else if(diff<0&&current>0)showSection(current-1);
-});
+  const dx=touchX-e.changedTouches[0].clientX;
+  if(Math.abs(diff)<50||Math.abs(dx)>Math.abs(diff))return;
+  if(diff>0&&touchAtBottom&&current<secs.length-1)showSection(current+1);
+  else if(diff<0&&touchAtTop&&current>0)showSection(current-1);
+},{passive:true});
 
 document.addEventListener('keydown',e=>{
   if(lb.classList.contains('open') || mv.classList.contains('open')) return;
-  if(e.key==='ArrowDown'||e.key==='PageDown')showSection(current+1);
-  if(e.key==='ArrowUp'||e.key==='PageUp')showSection(current-1);
+  if(e.defaultPrevented||e.target.closest('input,textarea,select,[contenteditable=true]'))return;
+  const panel=document.getElementById(secs[current]);
+  const down=e.key==='ArrowDown'||e.key==='PageDown';
+  const up=e.key==='ArrowUp'||e.key==='PageUp';
+  if(down&&panel.scrollTop+panel.clientHeight>=panel.scrollHeight-2&&current<secs.length-1){e.preventDefault();showSection(current+1);}
+  if(up&&panel.scrollTop<=2&&current>0){e.preventDefault();showSection(current-1);}
 });
 
 function updateIndicators(){
   document.querySelectorAll('.sind').forEach((d,i)=>d.classList.toggle('active',i===current));
-  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',+a.dataset.sec===current));
+  document.querySelectorAll('.nav-links a').forEach(a=>{const active=+a.dataset.sec===current;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
 }
-document.querySelectorAll('.sind').forEach(d=>d.addEventListener('click',()=>showSection(+d.dataset.sec)));
-document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showSection(+a.dataset.sec);}));
-document.getElementById('see-work').addEventListener('click',e=>{e.preventDefault();showSection(3);});
+document.querySelectorAll('.sind').forEach(d=>d.addEventListener('click',()=>showSection(+d.dataset.sec,true)));
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showSection(+a.dataset.sec,true);}));
+document.getElementById('see-work').addEventListener('click',e=>{e.preventDefault();showSection(3,true);});
 const rail = document.querySelector('.proj-scroll');
 for (const [id, direction] of [['back-project', -1], ['next-project', 1]]) {
   document.getElementById(id).addEventListener('click', () => {
     const step = rail.querySelector('.pc').offsetWidth + 18;
-    rail.scrollBy({left: direction * step, behavior: 'smooth'});
+    rail.scrollBy({left: direction * step, behavior: reduceMotion.matches?'auto':'smooth'});
   });
 }
-document.querySelector('.nav-logo').addEventListener('click',e=>{e.preventDefault();showSection(0)});
+document.querySelector('.nav-logo').addEventListener('click',e=>{e.preventDefault();showSection(0,true)});
 
 /* ── HERO ── */
 function animateHero(){
@@ -1322,6 +1368,7 @@ window.addEventListener('DOMContentLoaded',()=>{
       const hero=document.getElementById('s-hero');
       hero.classList.add('active','state-active');
       triggered.add(0);
+      updateIndicators();
       animateHero();
     },350);
   },150);
@@ -1336,7 +1383,7 @@ function openCert(src, title) {
   document.getElementById('lb-dots').innerHTML = '';
   document.getElementById('lb-prev').classList.add('hidden');
   document.getElementById('lb-next').classList.add('hidden');
-  document.getElementById('lightbox').classList.add('open');
+  openOverlay(lb,'lb-close');
 }
 </script>
 </body>
