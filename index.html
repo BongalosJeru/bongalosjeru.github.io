@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jeru Bongalos — IT Portfolio</title>
+<title>Jeru Adriel Bongalos | IT Portfolio</title>
+<meta name="description" content="Explore Jeru Bongalos’s web, desktop, mobile and networking projects, from coffee shop inventory management to an AI study assistant.">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <style>
@@ -14,7 +15,7 @@
   --accent-border:rgba(200,240,160,0.28);
   --bg:#080810;
   --text:#e8e8f0;
-  --muted:rgba(232,232,240,0.45);
+  --muted:rgba(232,232,240,0.72);
   --border:rgba(255,255,255,0.07);
 }
 html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;cursor:none}
@@ -46,7 +47,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 .section.active{pointer-events:all;opacity:1}
 .section.state-enter-from-bottom{transform:translateY(100%) scale(.96);opacity:0}
 .section.state-enter-from-top{transform:translateY(-100%) scale(.96);opacity:0}
-.section.state-active{transform:translateY(0) scale(1);opacity:1;transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .85s cubic-bezier(.16,1,.3,1)}
+.section.state-active{transform:translateY(0) scale(1);opacity:1;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .5s cubic-bezier(.16,1,.3,1)}
 .section.state-exit-to-top{transform:translateY(-6%) scale(.94);opacity:0;transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .6s ease}
 .section.state-exit-to-bottom{transform:translateY(6%) scale(.94);opacity:0;transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .6s ease}
 
@@ -238,6 +239,39 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
   .about-grid,.proj-grid{grid-template-columns:1fr}
   #scroll-ind{display:none}
 }
+/* Portfolio readability and touch navigation */
+.section{overflow-y:auto;justify-content:safe center;padding-block:22px}
+.section>*{flex-shrink:0}
+.section:not(.active){visibility:hidden}
+.aline{height:auto}
+.hero-word{display:block;line-height:1.1;text-wrap:balance}
+.hero-word:last-child{font:500 clamp(20px,3vw,30px)/1.3 'DM Sans',sans-serif;letter-spacing:-.6px;color:var(--accent);margin-top:14px}
+.hero-sub{max-width:560px;font-size:16px}
+.plink{background:var(--accent-dim);color:var(--accent);font:500 13px 'DM Sans',sans-serif;cursor:pointer;padding:9px 13px}
+.pc{display:flex;flex-direction:column;min-width:0}
+.pc>*{flex-shrink:0}
+.plinks{margin-top:auto;padding-top:6px}
+.pdesc{font-size:13px}
+.ptitle{font-size:16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:1050px){.proj-grid{grid-template-columns:none;grid-auto-columns:calc((100vw - 132px)/2)}}
+@media(max-width:740px){
+  nav{padding:12px 6px;justify-content:center}
+  .nav-logo,#scroll-ind,.scroll-hint-h{display:none}
+  .nav-links{gap:0;width:100%;justify-content:space-evenly}
+  .nav-links a{padding:8px 3px;font-size:clamp(10px,3.1vw,13px)}
+  #sections{top:46px}
+  .section{padding:24px 20px}
+  .about-grid{grid-template-columns:1fr;gap:18px}
+  .proj-scroll{margin-inline:-20px;padding-inline:20px;scroll-snap-type:x mandatory;scroll-padding-inline:20px}
+  .proj-grid{grid-template-columns:none;grid-auto-columns:min(86vw,400px)}
+  .pc{scroll-snap-align:start;padding:16px}
+  .hero-tag{font-size:11px;padding:6px 10px}
+  .btn-p,.btn-g{padding:11px 12px}
+  .citem{padding:14px 12px;gap:10px}
+}
+@media(pointer:coarse){#cur,#cur-r{display:none}}
+@media(max-height:680px){.scroll-hint-h{display:none}}
 </style>
 </head>
 <body>
@@ -281,11 +315,11 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
   <div class="section" id="s-hero">
     <div class="hero-tag"><span class="dot-live"></span> Open to opportunities · 4th Year IT Student</div>
     <h1 class="hero-title" id="hero-title"></h1>
-    <p class="hero-sub" id="hero-sub" style="opacity:0;transform:translateY(20px)">I build web systems, desktop apps, mobile apps, and network designs. 4th year BS Information Technology student at San Beda University, preparing for graduation.</p>
+    <p class="hero-sub" id="hero-sub" style="opacity:0;transform:translateY(20px)">I’m a fourth-year IT student at San Beda University. I build software for everyday tasks, from tracking coffee shop sales to turning class notes into practice quizzes.</p>
     <div class="hero-btns" id="hero-btns" style="opacity:0;transform:translateY(20px)">
-      <a class="btn-p" href="https://linkedin.com/in/yourprofile" target="_blank"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
-      <a class="btn-g" href="https://github.com/BongalosJeru" target="_blank"><i class="ti ti-brand-github"></i> GitHub</a>
-      <a class="btn-g" href="#" id="see-work"><i class="ti ti-arrow-down"></i> See my work</a>
+      <a class="btn-p" href="#" id="see-work"><i class="ti ti-arrow-down"></i> View projects</a>
+      <a class="btn-g" href="https://github.com/BongalosJeru" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i> GitHub</a>
+      <a class="btn-g" href="https://www.linkedin.com/in/jeru-adriel-bongalos-471920406/" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
     </div>
     <div class="scroll-hint-h"><i class="ti ti-chevrons-down"></i> scroll down</div>
   </div>
@@ -297,13 +331,13 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
     <div class="about-grid">
       <div class="about-left">
         <p><span class="aline"><span>I'm <strong>Jeru Bongalos</strong>, a 4th year BS Information Technology</span></span><span class="aline"><span>student at <strong>San Beda University</strong>.</span></span></p>
-        <p><span class="aline"><span>I build full-stack web systems, Java desktop apps, mobile apps,</span></span><span class="aline"><span>and network designs. I focus on <strong>security,</strong></span></span><span class="aline"><span><strong>working features, and code that actually makes sense.</strong></span></span></p>
-        <p><span class="aline"><span>Currently finishing my 4th year and starting to look</span></span><span class="aline"><span>for internships and opportunities to get started.</span></span></p>
+        <p><span class="aline"><span>I work with PHP and Spring Boot for web applications, Java Swing for desktop tools, and Python for AI features.</span></span></p>
+        <p><span class="aline"><span>I’m looking for an internship where I can build and test software with a team. I’m especially interested in how applications handle user permissions and protect data.</span></span></p>
       </div>
       <div class="about-cards">
         <div class="acard"><div class="acard-num">4th</div><div class="acard-label">Year IT Student</div></div>
-        <div class="acard"><div class="acard-num">4+</div><div class="acard-label">Documented Projects</div></div>
-        <div class="acard"><div class="acard-num">6+</div><div class="acard-label">Tech Stacks Used</div></div>
+        <div class="acard"><div class="acard-num">6</div><div class="acard-label">Documented Projects</div></div>
+        <div class="acard"><div class="acard-num">13</div><div class="acard-label">Skills &amp; Tools</div></div>
         <div class="acard"><div class="acard-num">SBU</div><div class="acard-label">San Beda University</div></div>
       </div>
     </div>
@@ -337,7 +371,7 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
     <div class="proj-scroll">
       <div class="proj-grid" id="proj-grid"></div>
     </div>
-    <div class="proj-scroll-hint"><i class="ti ti-arrow-right"></i> scroll for more projects</div>
+    <div class="proj-scroll-hint"><button type="button" class="plink" id="back-project">← Previous</button><button type="button" class="plink" id="next-project">Next project →</button></div>
   </div>
 
 <!-- CERTS -->
@@ -403,11 +437,11 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
   <!-- CONTACT -->
   <div class="section" id="s-contact">
     <div class="contact-title">Let's connect.</div>
-    <p class="contact-sub">Open to internships, freelance work, and collaborations. Feel free to reach out.</p>
+    <p class="contact-sub">Have an internship opening or a project in mind? Send me a message on LinkedIn.</p>
     <div class="contact-links">
-      <a class="clink" href="https://linkedin.com/in/yourprofile" target="_blank"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
-      <a class="clink" href="https://github.com/BongalosJeru" target="_blank"><i class="ti ti-brand-github"></i> GitHub</a>
-      <a class="clink" href="mailto:youremail@gmail.com"><i class="ti ti-mail"></i> Email Me</a>
+      <a class="clink" href="https://www.linkedin.com/in/jeru-adriel-bongalos-471920406/" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+      <a class="clink" href="https://github.com/BongalosJeru" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i> GitHub</a>
+
     </div>
   </div>
 
@@ -474,7 +508,7 @@ const PROJECTS = [
     icon: "ti-coffee",
     type: "Full Stack · Web System",
     title: "Kapé Bella — Sales & Inventory System",
-    desc: "A locally hosted web-based sales and inventory management system for a small coffee business. Features 3 staff roles, a public customer kiosk, Chart.js sales dashboards, PDF receipt generation, and OWASP-tested security with bcrypt, prepared statements, CSRF protection, and brute-force lockout.",
+    desc: "Coffee shop staff can track stock, review sales trends and print PDF receipts. Customers order at a kiosk, while three staff roles control access to the dashboard.",
     stack: ["PHP", "MySQL", "JavaScript", "Chart.js", "TCPDF", "Apache/XAMPP"],
     // ↓ ADD YOUR SCREENSHOTS HERE — just add more filenames to the list
     images: [
@@ -486,7 +520,7 @@ const PROJECTS = [
     ],
     links: [
       // ↓ REPLACE with your actual GitHub repo link when ready
-      { label: "View Code", icon: "ti-brand-github", url: "https://github.com/BongalosJeru/kape-bella" },
+
     ]
   },
   {
@@ -496,7 +530,7 @@ const PROJECTS = [
     icon: "ti-brain",
     type: "Cross-Platform · AI App",
     title: "StudyAI — AI Study Assistant",
-    desc: "A cross-platform AI study assistant available as a Windows desktop app (.EXE) and Android app (.APK), built from scratch with no templates. Features AI chat, a full RAG system with vector embeddings, a 3-layer semantic cache, AI-generated summaries/quizzes/flashcards, and Firebase auth with cloud sync.",
+    desc: "Students on Windows and Android can ask questions about their notes, generate quizzes and flashcards, and sync study materials through Firebase.",
     stack: ["Electron.js", "Capacitor", "JavaScript", "OpenAI/Groq", "Hugging Face", "Firebase"],
     // ↓ ADD YOUR SCREENSHOTS HERE — just add more filenames to the list
     images: [
@@ -507,10 +541,10 @@ const PROJECTS = [
 	  "studyai-5.png",
     ],
     links: [
-      { label: "View Code", icon: "ti-brand-github", url: "https://github.com/BongalosJeru/studyai" },
-      // ↓ add these once you upload the EXE/APK as a GitHub Release
-      // { label: "Download EXE", icon: "ti-download", url: "https://github.com/BongalosJeru/studyai/releases" },
-      // { label: "Download APK", icon: "ti-android", url: "https://github.com/BongalosJeru/studyai/releases" },
+
+
+
+
     ]
   },
   {
@@ -520,7 +554,7 @@ const PROJECTS = [
     icon: "ti-message-heart",
     type: "Mobile · AI · API",
     title: "MoodChat — AI Mood Detection Chat",
-    desc: "A mobile chat app that uses AI to detect a user's emotional state from typed messages and replies with empathetic responses and personalized activity recommendations. Built with FlutterFlow calling a custom Python Flask API running an open-source HuggingFace emotion model, with all conversations and mood data logged to MySQL.",
+    desc: "A mobile chat app suggests activities based on the tone of a message. A Flask API uses a Hugging Face model to classify the text and guide the response.",
     stack: ["FlutterFlow", "Python Flask", "MySQL", "HuggingFace", "ngrok"],
     // ↓ ADD YOUR SCREENSHOTS HERE — these are portrait/mobile screenshots
     images: [
@@ -530,7 +564,7 @@ const PROJECTS = [
 	  "moodchat-4.png",
     ],
     links: [
-      { label: "View Code", icon: "ti-brand-github", url: "https://github.com/BongalosJeru/moodchat" },
+
     ]
   },
   {
@@ -539,7 +573,7 @@ const PROJECTS = [
     icon: "ti-school",
     type: "Full Stack · Web App",
     title: "Scoring System",
-    desc: "A full-stack Spring Boot web application with role-based access (Admin vs User), MVC architecture, Spring Security, MySQL + JPA/Hibernate, CRUD with pagination, CSV export, and user authentication with password reset.",
+    desc: "A Spring Boot application for managing scores. Administrators and users have separate permissions, with paginated records, CSV exports and password resets.",
     stack: ["Spring Boot", "Spring Security", "MySQL", "JPA/Hibernate", "Thymeleaf"],
     // ↓ ADD YOUR SCREENSHOTS HERE
     images: [
@@ -549,7 +583,7 @@ const PROJECTS = [
 	  "scoring-system-4.png",
     ],
     links: [
-      { label: "View Code", icon: "ti-brand-github", url: "https://github.com/BongalosJeru/mte-scores-system" },
+
     ]
   },
   {
@@ -558,7 +592,7 @@ const PROJECTS = [
     icon: "ti-topology-star-3",
     type: "Network Design · Cisco",
     title: "NovaBuild Enterprise Network",
-    desc: "Designed and simulated a full enterprise network for a 380-employee construction company across 6 offices in Metro Manila. 17 subnets from Class B 172.16.0.0, static routing on 6 Cisco 2811 routers, VoIP telephony, DNS/FTP servers, SSH/Telnet remote access, and WPA2 wireless per site.",
+    desc: "I simulated a network for 380 employees across six Metro Manila offices. The design connects 17 subnets with static routing, VoIP, wireless access and shared servers.",
     stack: ["Cisco Packet Tracer", "IPv4 Subnetting", "Static Routing", "VoIP", "DNS/FTP"],
     // ↓ ADD YOUR SCREENSHOTS HERE — great for showing the topology diagram!
     images: [
@@ -574,7 +608,7 @@ const PROJECTS = [
     icon: "ti-clipboard-check",
     type: "Desktop App · Java Swing",
     title: "Request Monitoring System",
-    desc: "A Java Swing desktop application for San Beda University managing multi-step service requests with a 4-role approval workflow (Requester → Department Staff → General Services → Head Staff). Features SHA-256 password hashing, soft delete, timestamped review history, and multi-level approval logic.",
+    desc: "A Java Swing app routes service requests through four roles at San Beda University. A timestamped review history shows who handled each step.",
     stack: ["Java 22", "Swing", "MySQL", "JDBC", "Maven"],
     // ↓ ADD YOUR SCREENSHOTS HERE
     images: [
@@ -587,7 +621,7 @@ const PROJECTS = [
 	  "request-monitoring-7.png",
     ],
     links: [
-      { label: "View Code", icon: "ti-brand-github", url: "https://github.com/BongalosJeru/request-monitoring-system" },
+
     ]
   },
 ];
@@ -867,11 +901,21 @@ function buildProjects() {
 
     const links = document.createElement('div');
     links.className = 'plinks';
+    if (!p.links.length && p.images.length) {
+      const preview = document.createElement('button');
+      preview.type = 'button';
+      preview.className = 'plink';
+      preview.textContent = 'View screenshots (' + p.images.length + ')';
+      preview.setAttribute('aria-label', 'View screenshots for ' + p.title);
+      preview.addEventListener('click', () => lbOpen(p.images, 0, p.title));
+      links.appendChild(preview);
+    }
     p.links.forEach(l => {
       const a = document.createElement('a');
       a.className = 'plink';
       a.href = l.url;
       a.target = '_blank';
+      a.rel = 'noopener noreferrer';
       a.innerHTML = `<i class="ti ${l.icon}"></i> ${l.label}`;
       links.appendChild(a);
     });
@@ -921,7 +965,7 @@ function showSection(idx){
     updateIndicators();
     triggerSectionAnimations(idx);
     document.getElementById('prog').style.width=Math.round((idx/(secs.length-1))*100)+'%';
-  },900);
+  },550);
 }
 
 const triggered=new Set();
@@ -966,6 +1010,9 @@ if(projScrollEl){
 }
 
 window.addEventListener('wheel',e=>{
+  if(lb.classList.contains('open') || mv.classList.contains('open')) return;
+  const panel = document.getElementById(secs[current]);
+  if((e.deltaY > 0 && panel.scrollTop + panel.clientHeight < panel.scrollHeight - 2) || (e.deltaY < 0 && panel.scrollTop > 2)) return;
   if(animating)return;
   const now=Date.now();
   if(current===3){
@@ -998,6 +1045,9 @@ document.querySelector('.proj-scroll')?.addEventListener('wheel', e=>{
 let touchY=0;
 window.addEventListener('touchstart',e=>touchY=e.touches[0].clientY,{passive:true});
 window.addEventListener('touchend',e=>{
+  if(lb.classList.contains('open') || mv.classList.contains('open')) return;
+  const panel = document.getElementById(secs[current]);
+  if(panel.scrollHeight > panel.clientHeight + 2 || e.target.closest('.proj-scroll')) return;
   const diff=touchY-e.changedTouches[0].clientY;
   if(Math.abs(diff)<50)return;
   if(diff>0&&current<secs.length-1)showSection(current+1);
@@ -1005,6 +1055,7 @@ window.addEventListener('touchend',e=>{
 });
 
 document.addEventListener('keydown',e=>{
+  if(lb.classList.contains('open') || mv.classList.contains('open')) return;
   if(e.key==='ArrowDown'||e.key==='PageDown')showSection(current+1);
   if(e.key==='ArrowUp'||e.key==='PageUp')showSection(current-1);
 });
@@ -1016,10 +1067,18 @@ function updateIndicators(){
 document.querySelectorAll('.sind').forEach(d=>d.addEventListener('click',()=>showSection(+d.dataset.sec)));
 document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showSection(+a.dataset.sec);}));
 document.getElementById('see-work').addEventListener('click',e=>{e.preventDefault();showSection(3);});
+const rail = document.querySelector('.proj-scroll');
+for (const [id, direction] of [['back-project', -1], ['next-project', 1]]) {
+  document.getElementById(id).addEventListener('click', () => {
+    const step = rail.querySelector('.pc').offsetWidth + 18;
+    rail.scrollBy({left: direction * step, behavior: 'smooth'});
+  });
+}
+document.querySelector('.nav-logo').addEventListener('click',e=>{e.preventDefault();showSection(0)});
 
 /* ── HERO ── */
 function animateHero(){
-  const words=["Hi, I'm","Jeru Adriel T. Bongalos","—","IT Student","& Developer."];
+  const words=["Jeru Adriel T. Bongalos", "IT Student & Developer"];
   const title=document.getElementById('hero-title');
   title.innerHTML='';
   words.forEach((w,i)=>{
@@ -1032,16 +1091,16 @@ function animateHero(){
   const tag=document.querySelector('.hero-tag');
   setTimeout(()=>{tag.style.transition='opacity .6s ease';tag.style.opacity='1';},150);
   const sub=document.getElementById('hero-sub');
-  setTimeout(()=>{sub.style.transition='opacity .7s ease,transform .7s ease';sub.style.opacity='1';sub.style.transform='none';},900);
+  setTimeout(()=>{sub.style.transition='opacity .7s ease,transform .7s ease';sub.style.opacity='1';sub.style.transform='none';},350);
   const btns=document.getElementById('hero-btns');
-  setTimeout(()=>{btns.style.transition='opacity .7s ease,transform .7s ease';btns.style.opacity='1';btns.style.transform='none';},1100);
+  setTimeout(()=>{btns.style.transition='opacity .7s ease,transform .7s ease';btns.style.opacity='1';btns.style.transform='none';},450);
 }
 
 /* ── LOADER ── */
-window.addEventListener('load',()=>{
+window.addEventListener('DOMContentLoaded',()=>{
   setTimeout(()=>{
     const loader=document.getElementById('loader');
-    loader.style.transition='opacity .8s ease,transform .8s ease';
+    loader.style.transition='opacity .35s ease,transform .35s ease';
     loader.style.opacity='0';loader.style.transform='scale(1.04)';
     setTimeout(()=>{
       loader.style.display='none';
@@ -1049,8 +1108,8 @@ window.addEventListener('load',()=>{
       hero.classList.add('active','state-active');
       triggered.add(0);
       animateHero();
-    },800);
-  },2000);
+    },350);
+  },150);
 });
 
 function openCert(src, title) {
