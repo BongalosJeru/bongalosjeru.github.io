@@ -330,7 +330,7 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
   <div class="section" id="s-hero">
     <div class="hero-tag"><span class="dot-live"></span> IT Portfolio</div>
     <h1 class="hero-title" id="hero-title"></h1>
-    <p class="hero-sub" id="hero-sub" style="opacity:0;transform:translateY(20px)">I enjoy building applications and exploring how software, databases, and networks work together. My portfolio showcases academic and personal projects in application development, AI integration, and network design.</p>
+    <p class="hero-sub" id="hero-sub" style="opacity:0;transform:translateY(20px)">I enjoy building applications and exploring how technology can solve practical problems. My portfolio showcases academic and personal projects in software development, AI integration, UI/UX design, game development, and networking.</p>
     <div class="hero-btns" id="hero-btns" style="opacity:0;transform:translateY(20px)">
       <a class="btn-p" href="#" id="see-work"><i class="ti ti-arrow-down"></i> View projects</a>
       <a class="btn-g" href="https://github.com/BongalosJeru" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i> GitHub</a>
@@ -346,7 +346,7 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
     <div class="about-grid">
       <div class="about-left">
         <p><span class="aline"><span>I’m a fourth-year BS Information Technology student at <strong>San Beda University</strong>, expecting to graduate in 2027.</span></span></p>
-        <p><span class="aline"><span>Through my academic and personal projects, I’ve gained hands-on experience in web, desktop, and mobile application development, database management, AI integration, and network design.</span></span></p>
+        <p><span class="aline"><span>Through my academic and personal projects, I’ve gained hands-on experience in web, desktop, and mobile application development, database management, AI integration, UI/UX design, augmented reality, and network design.</span></span></p>
         <p><span class="aline"><span>I’m interested in exploring different areas of IT and applying what I’ve learned in a professional environment.</span></span></p>
       </div>
       <div class="about-cards">
@@ -371,20 +371,26 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
           <div class="sk spin-in"><i class="ti ti-coffee"></i> Java</div>
           <div class="sk fly-left"><i class="ti ti-brand-python"></i> Python</div>
           <div class="sk fly-right"><i class="ti ti-terminal-2"></i> C++</div>
+          <div class="sk fly-up"><i class="ti ti-code"></i> C#</div>
         </div>
       </div>
       <div class="skill-group">
-        <h3 class="skill-heading">Web Development</h3>
+        <h3 class="skill-heading">Web &amp; API Development</h3>
         <div class="skills-grid">
           <div class="sk fly-up"><i class="ti ti-code"></i> HTML / CSS</div>
           <div class="sk fly-right"><i class="ti ti-leaf"></i> Spring Boot</div>
+          <div class="sk fly-left"><i class="ti ti-brand-python"></i> Flask</div>
         </div>
       </div>
       <div class="skill-group">
-        <h3 class="skill-heading">Application Development</h3>
+        <h3 class="skill-heading">Application &amp; Game Development</h3>
         <div class="skills-grid">
           <div class="sk fly-up"><i class="ti ti-brand-electron"></i> Electron.js</div>
           <div class="sk fly-up"><i class="ti ti-device-gamepad-2"></i> Unity</div>
+          <div class="sk fly-up"><i class="ti ti-device-gamepad-2"></i> Vuforia Engine</div>
+          <div class="sk fly-left"><i class="ti ti-coffee"></i> Java Swing</div>
+          <div class="sk fly-right"><i class="ti ti-device-mobile"></i> FlutterFlow</div>
+          <div class="sk fly-down"><i class="ti ti-device-mobile"></i> Capacitor</div>
         </div>
       </div>
       <div class="skill-group">
@@ -398,7 +404,29 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
         <h3 class="skill-heading">Networking &amp; Infrastructure</h3>
         <div class="skills-grid">
           <div class="sk fly-left"><i class="ti ti-topology-star"></i> Network Design</div>
+          <div class="sk fly-right"><i class="ti ti-topology-star-3"></i> Cisco Packet Tracer</div>
           <div class="sk fly-down"><i class="ti ti-server"></i> Apache / XAMPP</div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-heading">UI/UX Design</h3>
+        <div class="skills-grid">
+          <div class="sk fly-left"><i class="ti ti-brand-figma"></i> Figma</div>
+          <div class="sk fly-right"><i class="ti ti-device-mobile"></i> UI/UX Prototyping</div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-heading">AI Integration</h3>
+        <div class="skills-grid">
+          <div class="sk fly-left"><i class="ti ti-brain"></i> OpenAI / Groq APIs</div>
+          <div class="sk fly-right"><i class="ti ti-code"></i> Hugging Face</div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-heading">Development Tools</h3>
+        <div class="skills-grid">
+          <div class="sk fly-left"><i class="ti ti-brand-github"></i> GitHub</div>
+          <div class="sk fly-right"><i class="ti ti-terminal-2"></i> Maven</div>
         </div>
       </div>
     </div>
@@ -637,7 +665,7 @@ const PROJECTS = [
     icon: "ti-topology-star-3",
     type: "Network Design · Cisco",
     title: "NovaBuild Enterprise Network",
-    desc: "I simulated a network for 380 employees across six Metro Manila offices. The design connects 17 subnets with static routing, VoIP, wireless access and shared servers.",
+    desc: "An enterprise network simulation for 380 employees across six Metro Manila offices. The design connects 17 subnets with static routing, VoIP, wireless access and shared servers.",
     stack: ["Cisco Packet Tracer", "IPv4 Subnetting", "Static Routing", "VoIP", "DNS/FTP"],
     // ↓ ADD YOUR SCREENSHOTS HERE — great for showing the topology diagram!
     images: [
@@ -678,7 +706,7 @@ const PROJECTS = [
     "icon": "ti-device-mobile",
     "type": "UI/UX Design · Mobile Prototype",
     "title": "PermitPath — Business Permit Renewal Tracker",
-    "desc": "Small business owners can follow a guided renewal checklist, review sample documents and track application progress. I created the personas, journey map and interactive prototype as part of our team.",
+    "desc": "Small business owners can follow a guided renewal checklist, review sample documents and track application progress. The design process includes user personas, a journey map, wireframes and an interactive prototype.",
     "stack": [
       "Figma",
       "HTML",
