@@ -519,6 +519,7 @@ const PROJECTS = [
 	  "kape-bella-5.png",
     ],
     links: [
+      { label: "GitHub", icon: "ti-brand-github", url: "https://github.com/BongalosJeru/kape-bella" },
       // ↓ REPLACE with your actual GitHub repo link when ready
 
     ]
@@ -541,6 +542,7 @@ const PROJECTS = [
 	  "studyai-5.png",
     ],
     links: [
+      { label: "GitHub", icon: "ti-brand-github", url: "https://github.com/BongalosJeru/studyai" },
 
 
 
@@ -564,6 +566,7 @@ const PROJECTS = [
 	  "moodchat-4.png",
     ],
     links: [
+      { label: "GitHub", icon: "ti-brand-github", url: "https://github.com/BongalosJeru/moodchat" },
 
     ]
   },
@@ -583,6 +586,7 @@ const PROJECTS = [
 	  "scoring-system-4.png",
     ],
     links: [
+      { label: "GitHub", icon: "ti-brand-github", url: "https://github.com/BongalosJeru/mte-scores-system" },
 
     ]
   },
@@ -599,6 +603,7 @@ const PROJECTS = [
       "novabuild-full.png",
     ],
     links: [
+      { label: "GitHub", icon: "ti-brand-github", url: "https://github.com/BongalosJeru/novabuild-network" },
       { label: "View Topology", icon: "ti-zoom-in", url: "screenshots/novabuild-full.png" },
     ]
   },
@@ -621,6 +626,7 @@ const PROJECTS = [
 	  "request-monitoring-7.png",
     ],
     links: [
+      { label: "GitHub", icon: "ti-brand-github", url: "https://github.com/BongalosJeru/request-monitoring-system" },
 
     ]
   },
@@ -901,11 +907,11 @@ function buildProjects() {
 
     const links = document.createElement('div');
     links.className = 'plinks';
-    if (!p.links.length && p.images.length) {
+    if (p.id !== 'novabuild' && p.images.length) {
       const preview = document.createElement('button');
       preview.type = 'button';
       preview.className = 'plink';
-      preview.textContent = 'View screenshots (' + p.images.length + ')';
+      preview.textContent = 'Screenshots (' + p.images.length + ')';
       preview.setAttribute('aria-label', 'View screenshots for ' + p.title);
       preview.addEventListener('click', () => lbOpen(p.images, 0, p.title));
       links.appendChild(preview);
@@ -914,6 +920,7 @@ function buildProjects() {
       const a = document.createElement('a');
       a.className = 'plink';
       a.href = l.url;
+      if (l.label === 'GitHub') a.setAttribute('aria-label', p.title + ' on GitHub');
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       a.innerHTML = `<i class="ti ${l.icon}"></i> ${l.label}`;
