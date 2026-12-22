@@ -277,6 +277,17 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
 .skill-group .skills-grid{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 @media(max-width:740px){.skill-groups{grid-template-columns:1fr;gap:14px}}
 </style>
+<!-- Cookie-free aggregate portfolio analytics -->
+<script>
+  window.goatcounter = {
+    path: '/',
+    referrer: function(referrer) {
+      try { return referrer ? new URL(referrer).origin : ''; }
+      catch (_) { return ''; }
+    }
+  };
+</script>
+<script data-goatcounter="https://bongjalosjeru.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -472,6 +483,7 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
       <a class="clink" href="https://github.com/BongalosJeru" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i> GitHub</a>
 
     </div>
+    <p style="font-size:11px;color:var(--muted);margin-top:24px;line-height:1.6">This site uses cookie-free GoatCounter analytics to measure visits and project interactions.</p>
   </div>
 
 </div>
@@ -675,7 +687,15 @@ const lbPrev = document.getElementById('lb-prev');
 const lbNext = document.getElementById('lb-next');
 let lbImages=[], lbIdx=0, lbProjTitle='';
 
+function trackPortfolioEvent(path, title) {
+  if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+    try { window.goatcounter.count({path, title, event: true}); }
+    catch (_) { /* Analytics must never interrupt the portfolio. */ }
+  }
+}
 function lbOpen(images, idx, title) {
+  const project = PROJECTS.find(p => p.title === title);
+  if (project) trackPortfolioEvent('screenshots-' + project.id, project.title + ' screenshots');
   lbImages = images; lbIdx = idx; lbProjTitle = title;
   lbRender();
   lb.classList.add('open');
@@ -720,6 +740,7 @@ let mvImg=null, mvScale=1, mvMinScale=0.2, mvMaxScale=8;
 let mvOffX=0, mvOffY=0, mvDragging=false, mvDragX=0, mvDragY=0;
 
 function mvOpen(src) {
+  trackPortfolioEvent('screenshots-novabuild', 'NovaBuild topology preview');
   mv.classList.add('open');
   if(!mvImg || mvImg._src !== src) {
     mvImg = new Image();
@@ -949,6 +970,10 @@ function buildProjects() {
       const a = document.createElement('a');
       a.className = 'plink';
       a.href = l.url;
+      a.addEventListener('click', () => {
+        const action = l.label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        trackPortfolioEvent(action + '-' + p.id, p.title + ' — ' + l.label);
+      });
       if (l.label === 'GitHub') a.setAttribute('aria-label', p.title + ' on GitHub');
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
@@ -969,6 +994,12 @@ function buildProjects() {
 }
 
 buildProjects();
+document.querySelectorAll('.hero-btns a, .contact-links a').forEach(link => {
+  const action = link.id === 'see-work' ? 'view-projects'
+    : link.href.includes('linkedin.com') ? 'linkedin'
+    : link.href.includes('github.com') ? 'github-profile' : null;
+  if (action) link.addEventListener('click', () => trackPortfolioEvent('click-' + action, link.textContent.trim()));
+});
 document.getElementById("project-count").textContent = PROJECTS.length;
 
 /* ── CURSOR ── */
@@ -999,6 +1030,7 @@ function showSection(idx){
   setTimeout(()=>{
     fromEl.classList.remove('state-exit-to-top','state-exit-to-bottom','active');
     current=idx;animating=false;
+    trackPortfolioEvent('section-' + secs[idx].replace('s-', ''), 'Portfolio section: ' + secs[idx].replace('s-', ''));
     updateIndicators();
     triggerSectionAnimations(idx);
     document.getElementById('prog').style.width=Math.round((idx/(secs.length-1))*100)+'%';
