@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jeru Adriel Bongalos | IT Portfolio</title>
-<meta name="description" content="Jeru Bongalos’s IT portfolio features web, desktop, and mobile applications, database projects, and network designs.">
+<meta name="description" content="Jeru Bongalos’s IT portfolio showcases software development, AI integration, UI/UX design, augmented reality, and networking projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <style>
@@ -18,11 +20,11 @@
   --muted:rgba(232,232,240,0.72);
   --border:rgba(255,255,255,0.07);
 }
-html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;cursor:none}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;cursor:auto}
 
-#cur{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
-#cur-r{position:fixed;width:34px;height:34px;border:1px solid rgba(200,240,160,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s}
-body:has(a:hover) #cur-r,body:has(button:hover) #cur-r{width:52px;height:52px;border-color:var(--accent)}
+#cur{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;left:0;top:0;opacity:0;transform:translate(-50%,-50%)}
+#cur-r{position:fixed;width:34px;height:34px;border:1px solid rgba(200,240,160,.35);border-radius:50%;pointer-events:none;z-index:9998;left:0;top:0;opacity:0;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s}
+body.custom-cursor.cursor-link #cur-r{width:52px;height:52px;border-color:var(--accent)}
 
 #prog{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:300;width:0%;transition:width .2s}
 
@@ -43,7 +45,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 @keyframes slideUp{to{transform:translateY(0)}}
 
 #sections{position:fixed;inset:0;top:62px;overflow:hidden}
-.section{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 48px;will-change:transform,opacity;pointer-events:none;opacity:0}
+.section{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 48px;pointer-events:none;opacity:0}
 .section.active{pointer-events:all;opacity:1}
 .section.state-enter-from-bottom{transform:translateY(100%) scale(.96);opacity:0}
 .section.state-enter-from-top{transform:translateY(-100%) scale(.96);opacity:0}
@@ -270,8 +272,15 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
   .btn-p,.btn-g{padding:11px 12px}
   .citem{padding:14px 12px;gap:10px}
 }
-@media(pointer:coarse){#cur,#cur-r{display:none}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  body.custom-cursor,body.custom-cursor a,body.custom-cursor button,body.custom-cursor .carousel,body.custom-cursor .pc{cursor:none}
+}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){#cur,#cur-r{display:none}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}
+}
 @media(max-height:680px){.scroll-hint-h{display:none}}
+.skills-note{font-size:14px;line-height:1.65;color:var(--muted);margin-top:10px;max-width:720px}
 .skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:24px}
 .skill-heading{font-size:12px;font-weight:500;color:var(--accent);margin-bottom:8px}
 .skill-group .skills-grid{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
@@ -362,6 +371,7 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
   <div class="section" id="s-skills">
     <div class="sec-eye">Tech Stack</div>
     <div class="sec-h">Skills & Tools</div>
+    <p class="skills-note">Technologies explored through academic and personal projects. My foundation is strongest in programming, while my familiarity with other tools varies based on hands-on experience.</p>
     <div class="skill-groups">
       <div class="skill-group">
         <h3 class="skill-heading">Programming Languages</h3>
@@ -390,14 +400,12 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
           <div class="sk fly-up"><i class="ti ti-device-gamepad-2"></i> Vuforia Engine</div>
           <div class="sk fly-left"><i class="ti ti-coffee"></i> Java Swing</div>
           <div class="sk fly-right"><i class="ti ti-device-mobile"></i> FlutterFlow</div>
-          <div class="sk fly-down"><i class="ti ti-device-mobile"></i> Capacitor</div>
         </div>
       </div>
       <div class="skill-group">
-        <h3 class="skill-heading">Database &amp; Cloud</h3>
+        <h3 class="skill-heading">Database Management</h3>
         <div class="skills-grid">
           <div class="sk fly-down"><i class="ti ti-database"></i> MySQL</div>
-          <div class="sk spin-in"><i class="ti ti-flame"></i> Firebase</div>
         </div>
       </div>
       <div class="skill-group">
@@ -600,8 +608,8 @@ const PROJECTS = [
     icon: "ti-brain",
     type: "Cross-Platform · AI App",
     title: "StudyAI — AI Study Assistant",
-    desc: "Students on Windows and Android can ask questions about their notes, generate quizzes and flashcards, and sync study materials through Firebase.",
-    stack: ["Electron.js", "Capacitor", "JavaScript", "OpenAI/Groq", "Hugging Face", "Firebase"],
+    desc: "Students can ask questions about their notes, generate quizzes and flashcards, and organize their study materials. The desktop version includes optional Firebase sign-in and sync.",
+    stack: ["Electron.js", "JavaScript", "OpenAI/Groq", "Hugging Face", "Firebase (optional)"],
     // ↓ ADD YOUR SCREENSHOTS HERE — just add more filenames to the list
     images: [
       "studyai-1.png",
@@ -807,13 +815,13 @@ function lbOpen(images, idx, title) {
   lbImages = images; lbIdx = idx; lbProjTitle = title;
   lbRender();
   lb.classList.add('open');
-  document.body.style.cursor = 'none';
 }
 function lbClose() {
   lb.classList.remove('open');
 }
 function lbRender() {
   lbImg.src = 'screenshots/' + lbImages[lbIdx];
+  lbImg.alt = lbProjTitle + ' screenshot ' + (lbIdx + 1);
   lbTitle.textContent = lbProjTitle;
   lbCounter.textContent = (lbImages.length > 1) ? `${lbIdx+1} / ${lbImages.length}` : '';
   lbPrev.classList.toggle('hidden', lbIdx===0);
@@ -871,6 +879,7 @@ function mvOpen(src) {
 }
 function mvClose() { mv.classList.remove('open'); }
 function mvFit() {
+  if(!mvImg || !mvImg.naturalWidth) return;
   const w=mvWrap.clientWidth, h=mvWrap.clientHeight;
   mvCanvas.width=w; mvCanvas.height=h;
   const s=Math.min(w/mvImg.naturalWidth, h/mvImg.naturalHeight)*0.92;
@@ -882,7 +891,7 @@ function mvFit() {
 function mvDraw() {
   const ctx=mvCanvas.getContext('2d');
   ctx.clearRect(0,0,mvCanvas.width,mvCanvas.height);
-  if(mvImg&&mvImg.complete) ctx.drawImage(mvImg, mvOffX, mvOffY, mvImg.naturalWidth*mvScale, mvImg.naturalHeight*mvScale);
+  if(mvImg&&mvImg.complete&&mvImg.naturalWidth) ctx.drawImage(mvImg, mvOffX, mvOffY, mvImg.naturalWidth*mvScale, mvImg.naturalHeight*mvScale);
 }
 function mvZoomAt(factor, cx, cy) {
   const ns=Math.min(Math.max(mvScale*factor, mvMinScale), mvMaxScale);
@@ -927,6 +936,13 @@ mvWrap.addEventListener('touchmove', e=>{
   mvTouches=[...e.touches];
 },{passive:false});
 
+function loadPreview(img, eager=false) {
+  if(img && eager) img.loading='eager';
+  if(img && img.dataset.src) {
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+  }
+}
 function buildCarousel(images, projectId, projectTitle, isMapViewer, isPortrait) {
   const wrap = document.createElement('div');
   wrap.className = 'carousel' + (isPortrait ? ' portrait' : '');
@@ -943,11 +959,13 @@ function buildCarousel(images, projectId, projectTitle, isMapViewer, isPortrait)
 
   const track = document.createElement('div');
   track.className = 'carousel-track' + (isPortrait ? ' portrait' : '');
-  images.forEach(src => {
+  let carIdx = 0;
+  images.forEach((src,i) => {
     const img = document.createElement('img');
-    img.src = `screenshots/${src}`;
-    img.alt = projectId + ' screenshot';
+    img.dataset.src = `screenshots/${src}`;
+    img.alt = projectTitle + ' screenshot ' + (i+1);
     img.loading = 'lazy';
+    img.decoding = 'async';
     track.appendChild(img);
   });
   wrap.appendChild(track);
@@ -979,6 +997,8 @@ function buildCarousel(images, projectId, projectTitle, isMapViewer, isPortrait)
     const dots = dotsWrap.querySelectorAll('.car-dot');
     function goTo(n) {
       idx = (n + images.length) % images.length;
+      carIdx = idx;
+      if (document.getElementById('s-projects').classList.contains('active')) loadPreview(track.children[idx],true);
       track.style.transform = `translateX(-${idx * 100}%)`;
       dots.forEach((d,i) => d.classList.toggle('active', i===idx));
       count.textContent = `${idx+1} / ${images.length}`;
@@ -995,17 +1015,6 @@ function buildCarousel(images, projectId, projectTitle, isMapViewer, isPortrait)
   if(isMapViewer) {
     wrap.addEventListener('click', () => mvOpen('screenshots/' + images[0]));
   } else {
-    let carIdx = 0;
-    // track current carousel index for lightbox starting position
-    const trackEl = wrap.querySelector('.carousel-track');
-    if(trackEl) {
-      const obs = new MutationObserver(()=>{
-        const t = trackEl.style.transform;
-        const m = t.match(/-?([\d.]+)%/);
-        if(m) carIdx = Math.round(parseFloat(m[1])/100);
-      });
-      obs.observe(trackEl, {attributes:true, attributeFilter:['style']});
-    }
     wrap.addEventListener('click', e => {
       if(e.target.classList.contains('car-btn')||e.target.classList.contains('car-dot')) return;
       lbOpen(images, carIdx, projectTitle);
@@ -1112,9 +1121,36 @@ document.getElementById("project-count").textContent = PROJECTS.length;
 
 /* ── CURSOR ── */
 const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
-(function animR(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(animR)})();
+const cursorMedia=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+let mx=0,my=0,rx=0,ry=0,cursorFrame=0,cursorVisible=false;
+function moveCursor(el,x,y){el.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';}
+function cursorTick(){
+  if(!cursorVisible){cursorFrame=0;return;}
+  moveCursor(cur,mx,my);
+  rx+=(mx-rx)*.2;ry+=(my-ry)*.2;
+  if(Math.abs(mx-rx)+Math.abs(my-ry)<.5){rx=mx;ry=my;}
+  moveCursor(curR,rx,ry);
+  cursorFrame=(rx!==mx||ry!==my)?requestAnimationFrame(cursorTick):0;
+}
+function hideCursor(){
+  cursorVisible=false;cur.style.opacity=curR.style.opacity='0';
+  document.body.classList.remove('custom-cursor','cursor-link');
+  if(cursorFrame){cancelAnimationFrame(cursorFrame);cursorFrame=0;}
+}
+document.addEventListener('pointermove',e=>{
+  if(!cursorMedia.matches||e.pointerType!=='mouse')return;
+  mx=e.clientX;my=e.clientY;
+  if(!cursorVisible){
+    rx=mx;ry=my;cursorVisible=true;cur.style.opacity=curR.style.opacity='1';
+    document.body.classList.add('custom-cursor');
+  }
+  document.body.classList.toggle('cursor-link',!!e.target.closest('a,button'));
+  if(!cursorFrame)cursorFrame=requestAnimationFrame(cursorTick);
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',hideCursor);
+window.addEventListener('blur',hideCursor);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hideCursor();});
+cursorMedia.addEventListener('change',hideCursor);
 
 /* ── SECTIONS ── */
 const secs=['s-hero','s-about','s-skills','s-projects','s-certs','s-contact'];
@@ -1131,6 +1167,8 @@ function showSection(idx){
   toEl.classList.remove('state-active','state-exit-to-top','state-exit-to-bottom');
   toEl.classList.add(goDown?'state-enter-from-bottom':'state-enter-from-top');
   toEl.classList.add('active');
+  // Only request project thumbnails once the visitor opens Projects.
+  if(idx===3) document.querySelectorAll('#proj-grid .carousel-track > img:first-child').forEach(img=>loadPreview(img));
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     toEl.classList.remove('state-enter-from-bottom','state-enter-from-top');
     toEl.classList.add('state-active');
@@ -1157,7 +1195,7 @@ function triggerSectionAnimations(idx){
   }
   if(id==='s-skills'){
     setTimeout(()=>document.querySelectorAll('#s-skills .sec-eye,#s-skills .sec-h').forEach(el=>el.classList.add('in')),100);
-    setTimeout(()=>document.querySelectorAll('#s-skills .sk').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),i*55)),300);
+    setTimeout(()=>document.querySelectorAll('#s-skills .sk').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),Math.min(i*28,320))),180);
   }
   if(id==='s-projects'){
     setTimeout(()=>document.querySelectorAll('#s-projects .sec-eye,#s-projects .sec-h').forEach(el=>el.classList.add('in')),100);
@@ -1290,7 +1328,9 @@ window.addEventListener('DOMContentLoaded',()=>{
 });
 
 function openCert(src, title) {
+  lbImages=[];lbIdx=0;lbProjTitle=title;
   document.getElementById('lb-img').src = src;
+  document.getElementById('lb-img').alt = title;
   document.getElementById('lb-title').textContent = title;
   document.getElementById('lb-counter').textContent = '';
   document.getElementById('lb-dots').innerHTML = '';
