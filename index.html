@@ -272,6 +272,10 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
 }
 @media(pointer:coarse){#cur,#cur-r{display:none}}
 @media(max-height:680px){.scroll-hint-h{display:none}}
+.skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:24px}
+.skill-heading{font-size:12px;font-weight:500;color:var(--accent);margin-bottom:8px}
+.skill-group .skills-grid{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+@media(max-width:740px){.skill-groups{grid-template-columns:1fr;gap:14px}}
 </style>
 </head>
 <body>
@@ -285,7 +289,7 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
 <div id="loader">
   <div class="loader-name"><span>Jeru Bongalos.</span></div>
   <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
-  <div class="loader-sub">Information Technology Student</div>
+  <div class="loader-sub">Graduating Information Technology Student</div>
 </div>
 
 <nav>
@@ -315,7 +319,7 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
   <div class="section" id="s-hero">
     <div class="hero-tag"><span class="dot-live"></span> IT Portfolio</div>
     <h1 class="hero-title" id="hero-title"></h1>
-    <p class="hero-sub" id="hero-sub" style="opacity:0;transform:translateY(20px)">I enjoy exploring how software, databases, and networks work together. Here you’ll find a selection of my web, desktop, and mobile applications, along with network designs.</p>
+    <p class="hero-sub" id="hero-sub" style="opacity:0;transform:translateY(20px)">I enjoy building applications and exploring how software, databases, and networks work together. My portfolio showcases academic and personal projects in application development, AI integration, and network design.</p>
     <div class="hero-btns" id="hero-btns" style="opacity:0;transform:translateY(20px)">
       <a class="btn-p" href="#" id="see-work"><i class="ti ti-arrow-down"></i> View projects</a>
       <a class="btn-g" href="https://github.com/BongalosJeru" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i> GitHub</a>
@@ -330,14 +334,14 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
     <div class="sec-h">Who I am</div>
     <div class="about-grid">
       <div class="about-left">
-        <p><span class="aline"><span>I’m <strong>Jeru Bongalos</strong>, and I’m pursuing a BS in Information Technology at <strong>San Beda University</strong>.</span></span></p>
-        <p><span class="aline"><span>I’ve built web applications with PHP, JavaScript, and Spring Boot, desktop applications with Java Swing, and mobile interfaces with FlutterFlow.</span></span></p>
-        <p><span class="aline"><span>I’ve also used MySQL to manage data, Python and Flask to add AI features, and Cisco Packet Tracer to design and simulate networks.</span></span></p>
+        <p><span class="aline"><span>I’m a fourth-year BS Information Technology student at <strong>San Beda University</strong>, expecting to graduate in 2027.</span></span></p>
+        <p><span class="aline"><span>Through my academic and personal projects, I’ve gained hands-on experience in web, desktop, and mobile application development, database management, AI integration, and network design.</span></span></p>
+        <p><span class="aline"><span>I’m interested in exploring different areas of IT and applying what I’ve learned in a professional environment.</span></span></p>
       </div>
       <div class="about-cards">
         <div class="acard"><div class="acard-num">BSIT</div><div class="acard-label">Degree Program</div></div>
-        <div class="acard"><div class="acard-num">6</div><div class="acard-label">Documented Projects</div></div>
-        <div class="acard"><div class="acard-num">13</div><div class="acard-label">Skills &amp; Tools</div></div>
+        <div class="acard"><div class="acard-num" id="project-count">6</div><div class="acard-label">Documented Projects</div></div>
+        <div class="acard"><div class="acard-num">2027</div><div class="acard-label">Expected Graduation</div></div>
         <div class="acard"><div class="acard-num">SBU</div><div class="acard-label">San Beda University</div></div>
       </div>
     </div>
@@ -347,26 +351,51 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
   <div class="section" id="s-skills">
     <div class="sec-eye">Tech Stack</div>
     <div class="sec-h">Skills & Tools</div>
-    <div class="skills-grid">
-      <div class="sk fly-left"><i class="ti ti-brand-php"></i> PHP</div>
-      <div class="sk fly-up"><i class="ti ti-code"></i> HTML / CSS</div>
-      <div class="sk fly-right"><i class="ti ti-brand-javascript"></i> JavaScript</div>
-      <div class="sk spin-in"><i class="ti ti-coffee"></i> Java</div>
-      <div class="sk fly-down"><i class="ti ti-database"></i> MySQL</div>
-      <div class="sk fly-left"><i class="ti ti-brand-python"></i> Python</div>
-      <div class="sk fly-up"><i class="ti ti-brand-electron"></i> Electron.js</div>
-      <div class="sk fly-right"><i class="ti ti-leaf"></i> Spring Boot</div>
-      <div class="sk spin-in"><i class="ti ti-flame"></i> Firebase</div>
-      <div class="sk fly-down"><i class="ti ti-server"></i> Apache / XAMPP</div>
-      <div class="sk fly-left"><i class="ti ti-topology-star"></i> Network Design</div>
-      <div class="sk fly-up"><i class="ti ti-device-gamepad-2"></i> Unity</div>
-      <div class="sk fly-right"><i class="ti ti-terminal-2"></i> C++</div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3 class="skill-heading">Programming Languages</h3>
+        <div class="skills-grid">
+          <div class="sk fly-left"><i class="ti ti-brand-php"></i> PHP</div>
+          <div class="sk fly-right"><i class="ti ti-brand-javascript"></i> JavaScript</div>
+          <div class="sk spin-in"><i class="ti ti-coffee"></i> Java</div>
+          <div class="sk fly-left"><i class="ti ti-brand-python"></i> Python</div>
+          <div class="sk fly-right"><i class="ti ti-terminal-2"></i> C++</div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-heading">Web Development</h3>
+        <div class="skills-grid">
+          <div class="sk fly-up"><i class="ti ti-code"></i> HTML / CSS</div>
+          <div class="sk fly-right"><i class="ti ti-leaf"></i> Spring Boot</div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-heading">Application Development</h3>
+        <div class="skills-grid">
+          <div class="sk fly-up"><i class="ti ti-brand-electron"></i> Electron.js</div>
+          <div class="sk fly-up"><i class="ti ti-device-gamepad-2"></i> Unity</div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-heading">Database &amp; Cloud</h3>
+        <div class="skills-grid">
+          <div class="sk fly-down"><i class="ti ti-database"></i> MySQL</div>
+          <div class="sk spin-in"><i class="ti ti-flame"></i> Firebase</div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-heading">Networking &amp; Infrastructure</h3>
+        <div class="skills-grid">
+          <div class="sk fly-left"><i class="ti ti-topology-star"></i> Network Design</div>
+          <div class="sk fly-down"><i class="ti ti-server"></i> Apache / XAMPP</div>
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- PROJECTS -->
   <div class="section" id="s-projects">
-    <div class="sec-eye">Work</div>
+    <div class="sec-eye">Academic &amp; Personal Work</div>
     <div class="sec-h">Projects</div>
     <div class="proj-scroll">
       <div class="proj-grid" id="proj-grid"></div>
@@ -437,7 +466,7 @@ h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,76px);fon
   <!-- CONTACT -->
   <div class="section" id="s-contact">
     <div class="contact-title">Let's connect.</div>
-    <p class="contact-sub">Have a question about my work or an idea for a project? Let’s connect on LinkedIn.</p>
+    <p class="contact-sub">I’m open to professional opportunities and conversations about my projects. Let’s connect on LinkedIn.</p>
     <div class="contact-links">
       <a class="clink" href="https://www.linkedin.com/in/jeru-adriel-bongalos-471920406/" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
       <a class="clink" href="https://github.com/BongalosJeru" target="_blank" rel="noopener noreferrer"><i class="ti ti-brand-github"></i> GitHub</a>
@@ -940,6 +969,7 @@ function buildProjects() {
 }
 
 buildProjects();
+document.getElementById("project-count").textContent = PROJECTS.length;
 
 /* ── CURSOR ── */
 const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
@@ -1085,7 +1115,7 @@ document.querySelector('.nav-logo').addEventListener('click',e=>{e.preventDefaul
 
 /* ── HERO ── */
 function animateHero(){
-  const words=["Jeru Adriel T. Bongalos", "Information Technology Student"];
+  const words=["Jeru Adriel T. Bongalos", "Graduating Information Technology Student"];
   const title=document.getElementById('hero-title');
   title.innerHTML='';
   words.forEach((w,i)=>{
